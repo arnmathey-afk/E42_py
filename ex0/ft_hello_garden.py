@@ -1,14 +1,2 @@
-# **************************************************************************** #
-#                                                                              #
-#                                                         :::      ::::::::    #
-#    ft_hello_garden.py                                 :+:      :+:    :+:    #
-#                                                     +:+ +:+         +:+      #
-#    By: amathey <arn.mathey@gmail.com>             +#+  +:+       +#+         #
-#                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2026/12/16 08:20:23 by arnaudmathe       #+#    #+#              #
-#    Updated: 2026/12/16 08:30:23 by arnaudmathey     ###   ########.ch        #
-#                                                                              #
-# **************************************************************************** #
-
 def ft_hello_garden():
-	print("Hello, Garden Community!")
+    print("Hello, Garden Community!")
