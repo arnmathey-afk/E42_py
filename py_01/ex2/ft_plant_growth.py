@@ -7,7 +7,7 @@ class Plant:
         self.days = days
 
     def show(self):
-        print(f"{self.name}: {self.height:.1f}cm, {self.days} days old")
+       return f"{self.name}: {self.height:.1f}cm, {self.days} days old"
 
     def grow(self, growth):
         self.height += growth
@@ -20,14 +20,14 @@ class Plant:
 def ft_plant_growth():
     print("=== Garden Plant Growth ===")
     rose = Plant("Rose", 25, 30)
-    rose.show()
+    print(rose.show())
     days = range(1, 8)
     for day in days:
         print(f"=== Day {day} ===")
         rose.grow(0.8)
         rose.age(1)
-        rose.show()
-    print(f"Growth this week :{Plant.growth_total:.1f}cm")
+        print(rose.show())
+    print(f"Growth this week :{round(Plant.growth_total, 2)}cm")
 
 
 if __name__ == "__main__":
