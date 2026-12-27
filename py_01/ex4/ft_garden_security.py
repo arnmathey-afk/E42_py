@@ -1,14 +1,14 @@
 class Plant:
     growth_total = 0
 
-    def show(self):
-        return (f"{self.name}: {self.__height:.1f}cm, {self.__days} days old")
-
     def __init__(self, name, height, days):
         self.name = name
         self.__height = height
         self.__days = days
         print(f"Plant created : {Plant.show(self)}")
+
+    def show(self):
+        return (f"{self.name}: {self.__height:.1f}cm, {self.__days} days old")
 
     def grow(self, growth):
         self.__height += growth
