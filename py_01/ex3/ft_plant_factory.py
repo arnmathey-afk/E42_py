@@ -6,7 +6,7 @@ class Plant:
         self.height = height
         self.days = days
         print(f"Created : {Plant.show(self)}")
-    
+
     def show(self):
         return (f"{self.name}: {self.height:.1f}cm, {self.days} days old")
 

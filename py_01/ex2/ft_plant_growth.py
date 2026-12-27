@@ -7,7 +7,7 @@ class Plant:
         self.days = days
 
     def show(self):
-       return f"{self.name}: {self.height:.1f}cm, {self.days} days old"
+        return f"{self.name}: {self.height:.1f}cm, {self.days} days old"
 
     def grow(self, growth):
         self.height += growth

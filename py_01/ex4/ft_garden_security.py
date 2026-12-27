@@ -45,5 +45,7 @@ def ft_garden_security():
     rose.set_age(-1)
     print("")
     print(f"Current state : {rose.show()}")
+
+
 if __name__ == "__main__":
     ft_garden_security()
