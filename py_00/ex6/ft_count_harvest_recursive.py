@@ -1,8 +1,8 @@
 def ft_count_harvest_seasonest_recursive():
-    days = input("Days until harvest_seasonest: ")
+    days = input("Days until harvest: ")
     if int(days) > 0:
         ft_recursive_count(days)
-    print("harvest_seasonest time!")
+    print("harvest time!")
 
 
 def ft_recursive_count(days):

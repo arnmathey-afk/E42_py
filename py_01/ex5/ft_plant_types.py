@@ -12,8 +12,8 @@ class Plant:
         return (f"{self.name}: {self._height:.1f}cm, {self._days} days old")
 
     def grow(self, growth: float):
-        self._height += float(growth)
-        Plant.growth_total += float(growth)
+        self._height += growth
+        Plant.growth_total += growth
 
     def age(self, days: int):
         self._days += days
@@ -66,7 +66,7 @@ class Tree(Plant):
         print(f"Trunk diameter : {self.trunk_diameter:.1f}cm")
 
     def produce_shade(self, shade: int):
-        self.shade = int(shade)
+        self.shade = shade
         print(f"[asking the {self.name} to produce shade]")
         if self.shade == 1:
             print(f"Tree {self.name} has a shade of :", end=" ")
@@ -78,14 +78,14 @@ class Tree(Plant):
 
 class Vegetable(Plant):
     def __init__(self, name: str, height: float, days: int,
-                 harvest_season: str, kcal: str):
+                 harvest_season: str, kcal: int):
         self.harvest_season = harvest_season
-        self.kcal = int(kcal)
+        self.kcal = kcal
         super().__init__(name, height, days)
 
     def show(self):
         print(super().show())
-        print(f" harvest_seasonest harvest_season: {self.harvest_season}")
+        print(f" harvest: {self.harvest_season}")
         print(f" Nutritionnal value: {self.kcal}")
 
     def grow(self, growth: float):

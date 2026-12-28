@@ -135,14 +135,14 @@ class Vegetable(Plant):
 
     def show(self):
         print(super().show())
-        print(f" harvest_seasonest harvest_season: {self.harvest_season}")
+        print(f" harvest : {self.harvest_season}")
         print(f" Nutritionnal value: {self.kcal}")
 
     def grow(self, growth: float):
         days = int(float(growth) * 2.1)
         self.kcal += days
         self._days += days
-        self._height += float(growth)
+        self._height += growth
         print(f"[make {self.name} grow and age for {days} days]")
         self.show()
 

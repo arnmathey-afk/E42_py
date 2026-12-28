@@ -3,7 +3,7 @@ class Plant:
 
     def __init__(self, name: str, height: float, days: int):
         self.name = name
-        self.height = float(height)
+        self.height = height
         self.days = days
 
     def show(self) -> str:
