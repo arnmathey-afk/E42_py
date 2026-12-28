@@ -1,20 +1,20 @@
 class Plant:
-    growth_total = 0
+    growth_total: float = 0
 
-    def __init__(self, name, height, days):
+    def __init__(self, name: str, height: float, days: int):
         self.name = name
-        self.height = height
+        self.height = float(height)
         self.days = days
         print(f"Created : {Plant.show(self)}")
 
-    def show(self):
+    def show(self) -> str:
         return (f"{self.name}: {self.height:.1f}cm, {self.days} days old")
 
-    def grow(self, growth):
+    def grow(self, growth: float):
         self.height += growth
         Plant.growth_total += growth
 
-    def age(self, days):
+    def age(self, days: int):
         self.days += days
 
 
