@@ -18,35 +18,36 @@ class Plant:
         cls.__name__ = "Anonymous"
         return cls(name, 0, 0)
 
-    def __init__(self, name: str, height: float, days: int):
+    def __init__(self, name: str, height: float, days: int) -> None:
         self.name = name
         self._height = float(height)
-        self._days = int(days)
+        self._age = int(days)
         print(f"=== {self.__class__.__name__}")
         self.show()
 
-    def show(self) -> str:
+    def show(self) -> None:
         Plant.show_c += 1
-        return (f"{self.name}: {self._height:.1f}cm, {self._days} days old")
+        print(f"{self.name}: {self._height:.1f}cm, {self._age} days old")
 
-    def grow(self, growth: float):
+    def grow(self, growth: float) -> None:
+
         Plant.grow_c += 1
         self._height += float(growth)
         Plant.growth_total += float(growth)
 
-    def age(self, days: int):
+    def age(self, days: int) -> None:
         Plant.age_c += 1
-        self._days += days
+        self._age += days
         print(f"Age updated: {days} days")
 
-    def set_age(self, days: int):
+    def set_age(self, days: int) -> None:
         if days < 0:
             print(f"{self.name} : Error, age can't be negative")
             print("Age update rejected")
         else:
             self.age(days)
 
-    def set_height(self, height: float):
+    def set_height(self, height: float) -> None:
         if height < 0:
             print(f"{self.name} : Error, height can't be negative")
             print("Height update rejected\n")
@@ -54,25 +55,26 @@ class Plant:
             self._height = float(height)
             print(f"Height updated: {height}cm")
 
-    def stats(self):
+    def stats(self) -> None:
         print(f"[Statistics for {self.name}]")
         print("Stats:")
         print(f"{Plant.grow_c} grow, {Plant.age_c} age, {Plant.show_c} show")
 
 
 class Flower(Plant):
-    def __init__(self, name: str, height: float, days: int, color: str):
+    def __init__(self, name: str, height: float,
+                 days: int, color: str) -> None:
         self.color = color
         self.blooming = 0
         super().__init__(name, height, days)
 
-    def bloom(self, growth: float):
+    def bloom(self, growth: float) -> None:
         super().grow(growth)
         self.blooming += 1
         print(f"[asking the {self.name} to grow and bloom]")
 
-    def show(self):
-        print(super().show())
+    def show(self) -> None:
+        super().show()
         print(f" Color: {self.color}")
         if self.blooming == 1:
             print(f" {self.name} is blooming beautifully!")
@@ -84,20 +86,20 @@ class Tree(Plant):
     shadow = 0
 
     def __init__(self, name: str, height: float,
-                 days: int, trunk_diameter: str):
+                 days: int, trunk_diameter: int) -> None:
         self.trunk_diameter = trunk_diameter
         self.shade = 0
         super().__init__(name, height, days)
 
-    def show(self):
-        print(super().show())
+    def show(self) -> None:
+        super().show()
         print(f"Trunk diameter : {self.trunk_diameter:.1f}cm")
 
-    def stats(self):
+    def stats(self) -> None:
         super().stats()
         print(f"{Tree.shadow} shade")
 
-    def produce_shade(self, shade: int):
+    def produce_shade(self, shade: int) -> None:
         Tree.shadow += 1
         self.shade = int(shade)
         print(f"[asking the {self.name} to produce shade]")
@@ -110,44 +112,46 @@ class Tree(Plant):
 
 
 class Seed(Flower, Plant):
-    def __init__(self, name, height, days, color, seeds):
+    def __init__(self, name: str, height: float, days: int,
+                 color: str, seeds: int) -> None:
         self.seeds = seeds
         super().__init__(name, height, days, color)
 
-    def bloom(self, growth: float):
+    def bloom(self, growth: float) -> None:
         super().grow(float(growth))
         super().set_age(int(float(growth) / 2.1))
         self.blooming += 1
         print(f"[asking the {self.name} to grow and bloom and age]")
         self.seeds += 42 * self.blooming
 
-    def show(self):
+    def show(self) -> None:
         super().show()
         print(f"Seeds: {self.seeds}")
 
 
 class Vegetable(Plant):
     def __init__(self, name: str, height: float, days: int,
-                 harvest_season: str, kcal: int):
+                 harvest_season: str, kcal: int) -> None:
         self.harvest_season = harvest_season
         self.kcal = kcal
         super().__init__(name, height, days)
 
-    def show(self):
-        print(super().show())
+    def show(self) -> None:
+        super().show()
         print(f" harvest : {self.harvest_season}")
         print(f" Nutritionnal value: {self.kcal}")
 
-    def grow(self, growth: float):
+    def grow(self, growth: float) -> None:
+
         days = int(float(growth) * 2.1)
         self.kcal += days
-        self._days += days
+        self._age += days
         self._height += growth
         print(f"[make {self.name} grow and age for {days} days]")
         self.show()
 
 
-def ft_plant_types():
+def ft_plant_types() -> None:
     print("=== Garden statistics ===")
     Plant.check_year_old(400)
     Plant.check_year_old(200)
@@ -174,7 +178,7 @@ def ft_plant_types():
     sunflower.stats()
     print()
     myster = Plant.anonymous("Unknown plant")
-    print(myster.show())
+    myster.show()
     myster.stats()
 
 

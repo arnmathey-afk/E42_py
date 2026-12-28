@@ -1,4 +1,4 @@
-def ft_garden_intro():
+def ft_garden_intro() -> None:
     name = "lettuce"
     height = 10
     age = 2
