@@ -10,13 +10,13 @@ class Plant:
     def show(self) -> str:
         return (f"{self.name}: {self._height:.1f}cm, {self._age} days old")
 
-    def grow(self, growth: float) -> None:
-
+    def grow(self, s_growth: float) -> None:
+        growth = float(s_growth)
         self._height += growth
         Plant.growth_total += growth
 
     def age(self, days: int) -> None:
-        self._age += days
+        self._age += int(days)
 
     def set_age(self, days: int) -> None:
         if int(days) < 0:
@@ -27,7 +27,7 @@ class Plant:
             print(f"Age updated: {days} days")
 
     def get_age(self):
-        print(f"{self.name} is {self._age} days old")
+        return self._age
 
     def set_height(self, height: float) -> None:
         if float(height) < 0:
@@ -38,7 +38,7 @@ class Plant:
             print(f"Height updated: {height}cm")
 
     def get_height(self):
-        print(f"{self.name} is {self._height}cm")
+        return self._height
 
 def ft_garden_security() -> None:
     print("=== Garden security System ===")

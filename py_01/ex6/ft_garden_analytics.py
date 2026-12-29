@@ -3,7 +3,7 @@ class Plant:
 
     @staticmethod
     def check_year_old(days: int) -> bool:
-        if days >= 365:
+        if int(days) >= 365:
             print(f"Is {days} more than a year= -> True")
             return True
         else:
@@ -29,13 +29,15 @@ class Plant:
         self.show_c += 1
         print(f"{self.name}: {self._height:.1f}cm, {self._age} days old")
 
-    def grow(self, growth: float) -> None:
+    def grow(self, s_growth: float) -> None:
+        growth = float(s_growth)
         self.grow_c += 1
         self._height += float(growth)
         self.age(int(growth))
         self.growth_total += float(growth)
 
-    def age(self, days: int) -> None:
+    def age(self, s_days: int) -> None:
+        days = int(s_days)
         self.age_c += 1
         self._age += days
         print(f"Age updated: {days} days")
@@ -49,9 +51,10 @@ class Plant:
             print(f"Age updated: {days} days")
 
     def get_age(self):
-        print(f"{self.name} is {self._age} days old")
+        return self._age
 
-    def set_height(self, height: float) -> None:
+    def set_height(self, s_height: float) -> None:
+        height = float(s_height)
         if float(height) < 0:
             print(f"{self.name} : Error, height can't be negative")
             print("Height update rejected\n")
@@ -60,7 +63,7 @@ class Plant:
             print(f"Height updated: {height}cm")
 
     def get_height(self):
-        print(f"{self.name} is {self._height}cm")
+        return self._height
 
     def stats(self) -> None:
         print(f"[Statistics for {self.name}]")
@@ -121,7 +124,7 @@ class Tree(Plant):
 class Seed(Flower, Plant):
     def __init__(self, name: str, height: float, days: int,
                  color: str, seeds: int) -> None:
-        self.seeds = seeds
+        self.seeds = int(seeds)
         super().__init__(name, height, days, color)
 
     def bloom(self, growth: float) -> None:
@@ -151,7 +154,7 @@ class Vegetable(Plant):
 
     def age(self, days: int) -> None:
         super().age(days)
-        self.kcal += days
+        self.kcal += int(days)
         
     def grow(self, growth: float) -> None:
         super().grow(growth)

@@ -13,14 +13,16 @@ class Plant:
     def show(self) -> None:
         print(f"{self.name}: {self._height:.1f}cm, {self._age} days old")
 
-    def grow(self, growth: float) -> None:
+    def grow(self, s_growth: float) -> None:
+        growth = float(s_growth)
         self._height += growth
         Plant.growth_total += growth
 
     def age(self, days: int) -> None:
-        self._age += days
+        self._age += int(days)
 
-    def set_age(self, days: int) -> None:
+    def set_age(self, s_days: int) -> None:
+        days = int(s_days)
         if int(days) < 0:
             print(f"{self.name} : Error, age can't be negative")
             print("Age update rejected")
@@ -29,10 +31,11 @@ class Plant:
             print(f"Age updated: {days} days")
 
     def get_age(self):
-        print(f"{self.name} is {self._age} days old")
-
-    def set_height(self, height: float) -> None:
-        if float(height) < 0:
+        return self._age
+    
+    def set_height(self, s_height: float) -> None:
+        height = float(s_height)
+        if height < 0:
             print(f"{self.name} : Error, height can't be negative")
             print("Height update rejected\n")
         else:
@@ -40,7 +43,7 @@ class Plant:
             print(f"Height updated: {height}cm")
 
     def get_height(self):
-        print(f"{self.name} is {self._height}cm")
+        return self._height
 
 class Flower(Plant):
     def __init__(self, name: str, height: float,
