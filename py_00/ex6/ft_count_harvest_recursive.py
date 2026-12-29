@@ -5,7 +5,7 @@ def ft_count_harvest_seasonest_recursive():
     print("harvest time!")
 
 
-def ft_recursive_count(days):
+def ft_recursive_count(days: int):
     if int(days) > 1:
         ft_recursive_count(int(days) - 1)
     print("Day", days)

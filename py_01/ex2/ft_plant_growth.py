@@ -30,5 +30,6 @@ def ft_plant_growth() -> None:
         print(rose.show())
     print(f"Growth this week :{round(Plant.growth_total, 2)}cm")
 
+
 if __name__ == "__main__":
     ft_plant_growth()
