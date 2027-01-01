@@ -3,10 +3,14 @@ class Plant:
 
     def __init__(self, name: str, height: float, days: int) -> None:
         self.name = name
-        self._height = 0.0
-        self.set_height(float(height))
-        self._age = 0
-        self.set_age(int(days))
+        if float(height) < 0:
+            self._height = 0
+        else:
+            self._height = float(height)
+        if int(days) < 0:
+           self._age = 0
+        else:
+            self._age = int(days)
         print(f"Plant created : {Plant.show(self)}")
 
     def show(self) -> str:

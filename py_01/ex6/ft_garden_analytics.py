@@ -17,10 +17,14 @@ class Plant:
 
     def __init__(self, name: str, height: float, days: int) -> None:
         self.name = name
-        self._height: float = 0.0
-        self.set_height(float(height))
-        self._age: int = 0
-        self.set_age(int(days))
+        if float(height) < 0:
+            self._height = 0
+        else:
+            self._height = float(height)
+        if int(days) < 0:
+           self._age = 0
+        else:
+            self._age = int(days)
         self.grow_c = 0
         self.age_c = 0
         self.show_c = 0
@@ -35,7 +39,6 @@ class Plant:
         growth = float(s_growth)
         self.grow_c += 1
         self._height += float(growth)
-        self.age(int(growth))
         self.growth_total += float(growth)
 
     def age(self, s_days: int) -> None:
@@ -68,7 +71,7 @@ class Plant:
 
     def stats(self) -> None:
         print(f"[Statistics for {self.name}]")
-        print("Stats:")
+        print("Stats:",end=" ")
         print(f"{self.grow_c} grow, {self.age_c} age, {self.show_c} show")
 
 
@@ -79,8 +82,8 @@ class Flower(Plant):
         self.blooming = 0
         super().__init__(name, height, days)
 
-    def bloom(self, growth: float) -> None:
-        super().grow(growth)
+    def bloom(self, height: float) -> None:
+        super().grow(height)
         self.blooming += 1
         print(f"[asking the {self.name} to grow and bloom]")
 
@@ -104,7 +107,7 @@ class Tree(Plant):
 
     def show(self) -> None:
         super().show()
-        print(f"Trunk diameter : {self.trunk_diameter:.1f}cm")
+        print(f" Trunk diameter : {self.trunk_diameter:.1f}cm")
 
     def stats(self) -> None:
         super().stats()
@@ -128,16 +131,16 @@ class Seed(Flower, Plant):
         self.seeds = int(seeds)
         super().__init__(name, height, days, color)
 
-    def bloom(self, growth: float) -> None:
-        super().grow(float(growth))
-        super().set_age(int(float(growth) / 2.1))
+    def bloom(self, height: float) -> None:
+        super().grow(height)
+        super().age(int(height * 2.1))
         self.blooming += 1
         print(f"[asking the {self.name} to grow and bloom and age]")
         self.seeds += 42 * self.blooming
 
     def show(self) -> None:
         super().show()
-        print(f"Seeds: {self.seeds}")
+        print(f" Seeds: {self.seeds}")
 
 
 class Vegetable(Plant):
@@ -166,11 +169,12 @@ class Vegetable(Plant):
 
 def ft_plant_types() -> None:
     print("=== Garden statistics ===")
+    Plant.check_year_old(30)
     Plant.check_year_old(400)
-    Plant.check_year_old(200)
     print()
     rose = Flower("Rose", 15, 10, "red")
-    rose.bloom(14)
+    rose.stats()
+    rose.bloom(8)
     rose.show()
     rose.stats()
     print()
@@ -179,20 +183,12 @@ def ft_plant_types() -> None:
     tree.produce_shade(1)
     tree.stats()
     print()
-    vegie = Vegetable("Tomato", 5, 10, "April")
-    vegie.grow(20)
-    vegie.stats()
-    print()
     sunflower = Seed("Sunflower", 80, 45, "yellow", 0)
-    sunflower.show()
-    sunflower.grow(20)
-    sunflower.show()
-    sunflower.bloom(40)
+    sunflower.bloom(30)
     sunflower.show()
     sunflower.stats()
     print()
     myster = Plant.anonymous("Unknown plant")
-    myster.show()
     myster.stats()
 
 

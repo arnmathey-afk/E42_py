@@ -3,10 +3,14 @@ class Plant:
 
     def __init__(self, name: str, height: float, days: int) -> None:
         self.name = name
-        self._height: float = 0.0
-        self.set_height(float(height))
-        self._age = 0
-        self.set_age(int(days))
+        if float(height) < 0:
+            self._height = 0
+        else:
+            self._height = float(height)
+        if int(days) < 0:
+           self._age = 0
+        else:
+            self._age = int(days)
         print(f"=== {self.__class__.__name__}")
         self.show()
 
@@ -15,6 +19,7 @@ class Plant:
 
     def grow(self, s_growth: float) -> None:
         growth = float(s_growth)
+        self.age(int(growth / 2.1))
         self._height += growth
         Plant.growth_total += growth
 
@@ -104,7 +109,7 @@ class Vegetable(Plant):
 
     def grow(self, growth: float) -> None:
         super().grow(growth)
-        days = int(float(growth) * 2.1)
+        days = int(float(growth) / 2.1)
         self.kcal += days
         print(f"[make {self.name} grow and age for {days} days]")
 
@@ -114,10 +119,9 @@ def ft_plant_types() -> None:
     rose = Flower("Rose", 15, 10, "red")
     rose.bloom()
     rose.show()
-    print()
     tree = Tree("oaks", 200, 365, 5)
     tree.produce_shade(1)
-    print()
+    print("")
     vegie = Vegetable("Tomato", 5, 10, "April")
     vegie.grow(20)
     vegie.show()
