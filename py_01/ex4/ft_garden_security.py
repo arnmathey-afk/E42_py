@@ -3,14 +3,16 @@ class Plant:
 
     def __init__(self, name: str, height: float, days: int) -> None:
         self.name = name
-        self._height = 0
+        self._height = 0.0
         self.set_height(float(height))
         self._age = 0
         self.set_age(int(days))
         print(f"Plant created : {Plant.show(self)}")
 
     def show(self) -> str:
-        return (f"{self.name}: {self.get_height():.1f}cm, {self.get_age()} days old")
+        res = (f"{self.name}: {self.get_height():.1f}cm, "
+               f"{self.get_age()} days old")
+        return (res)
 
     def grow(self, s_growth: float) -> None:
         growth = float(s_growth)
@@ -42,12 +44,12 @@ class Plant:
     def get_height(self) -> float:
         return self._height
 
+
 def ft_garden_security() -> None:
     print("=== Garden security System ===")
     rose = Plant("Rose", -2, 10)
     print("")
-    
-    rose.set_height(input("whats the new height: "))
+    rose.set_height(float(input("whats the new height: ")))
     rose.set_age(30)
     print("")
     rose.set_height(-1)

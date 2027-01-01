@@ -17,9 +17,9 @@ class Plant:
 
     def __init__(self, name: str, height: float, days: int) -> None:
         self.name = name
-        self._height = 0
+        self._height: float = 0.0
         self.set_height(float(height))
-        self._age = 0
+        self._age: int = 0
         self.set_age(int(days))
         self.grow_c = 0
         self.age_c = 0
@@ -65,7 +65,7 @@ class Plant:
 
     def get_height(self) -> float:
         return self._height
-    
+
     def stats(self) -> None:
         print(f"[Statistics for {self.name}]")
         print("Stats:")
@@ -156,7 +156,7 @@ class Vegetable(Plant):
     def age(self, days: int) -> None:
         super().age(days)
         self.kcal += int(days)
-        
+
     def grow(self, growth: float) -> None:
         super().grow(growth)
         days = int(float(growth) * 2.1)
