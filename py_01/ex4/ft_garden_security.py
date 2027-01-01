@@ -3,7 +3,9 @@ class Plant:
 
     def __init__(self, name: str, height: float, days: int) -> None:
         self.name = name
+        self._height = 0
         self.set_height(float(height))
+        self._age = 0
         self.set_age(int(days))
         print(f"Plant created : {Plant.show(self)}")
 
@@ -20,7 +22,6 @@ class Plant:
 
     def set_age(self, days: int) -> None:
         if int(days) < 0:
-            self._age = 0
             print(f"{self.name} : Error, age can't be negative")
             print("Age update rejected")
         else:
@@ -32,7 +33,6 @@ class Plant:
 
     def set_height(self, height: float) -> None:
         if float(height) < 0:
-            self._height = 0
             print(f"{self.name} : Error, height can't be negative")
             print("Height update rejected\n")
         else:
