@@ -26,24 +26,26 @@ class Plant:
     def age(self, days: int) -> None:
         self._age += int(days)
 
-    def set_age(self, days: int) -> None:
+    def set_age(self, days: int) -> bool:
         if int(days) < 0:
             print(f"{self.name} : Error, age can't be negative")
             print("Age update rejected")
+            return False
         else:
             self._age = int(days)
-            print(f"Age updated: {days} days")
+            return True
 
     def get_age(self) -> int:
         return self._age
 
-    def set_height(self, height: float) -> None:
+    def set_height(self, height: float) -> bool:
         if float(height) < 0:
-            print(f"{self.name} : Error, height can't be negative")
+            print(f"{self.name}: Error, height can't be negative")
             print("Height update rejected\n")
+            return False
         else:
             self._height = float(height)
-            print(f"Height updated: {height}cm")
+            return True
 
     def get_height(self) -> float:
         return self._height

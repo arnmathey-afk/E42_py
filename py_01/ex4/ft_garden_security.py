@@ -3,15 +3,11 @@ class Plant:
 
     def __init__(self, name: str, height: float, days: int) -> None:
         self.name = name
-        if float(height) < 0:
-            self._height = 0.0
-        else:
-            self._height = float(height)
-        if int(days) < 0:
-            self._age = 0
-        else:
-            self._age = int(days)
-        print(f"Plant created : {Plant.show(self)}")
+        self._height = 0.0
+        self.set_height(height)
+        self._age = 0
+        self.set_age(days)
+        print(f"Plant created: {Plant.show(self)}")
 
     def show(self) -> str:
         res = (f"{self.name}: {self.get_height():.1f}cm, "
@@ -26,35 +22,39 @@ class Plant:
     def age(self, days: int) -> None:
         self._age += int(days)
 
-    def set_age(self, days: int) -> None:
+    def set_age(self, days: int) -> bool:
         if int(days) < 0:
             print(f"{self.name} : Error, age can't be negative")
             print("Age update rejected")
+            return False
         else:
             self._age = int(days)
-            print(f"Age updated: {days} days")
+            return True
 
     def get_age(self) -> int:
         return self._age
 
-    def set_height(self, height: float) -> None:
+    def set_height(self, height: float) -> bool:
         if float(height) < 0:
-            print(f"{self.name} : Error, height can't be negative")
+            print(f"{self.name}: Error, height can't be negative")
             print("Height update rejected\n")
+            return False
         else:
             self._height = float(height)
-            print(f"Height updated: {height}cm")
+            return True
 
     def get_height(self) -> float:
         return self._height
 
 
 def ft_garden_security() -> None:
-    print("=== Garden security System ===")
-    rose = Plant("Rose", -2, 10)
+    print("=== Garden Security System ===")
+    rose = Plant("Rose", 15, 10)
     print("")
-    rose.set_height(float(input("whats the new height: ")))
-    rose.set_age(30)
+    if (rose.set_height(25)):
+        print("Height updated: 25.0cm")
+    if (rose.set_age(30)):
+        print("Age updated: 30 days")
     print("")
     rose.set_height(-1)
     rose.set_age(-1)
