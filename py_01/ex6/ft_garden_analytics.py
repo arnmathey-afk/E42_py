@@ -3,7 +3,7 @@ class Plant:
 
     @staticmethod
     def check_year_old(days: int) -> bool:
-        if int(days) >= 365:
+        if int(days) > 365:
             print(f"Is {days} more than a year= -> True")
             return True
         else:
