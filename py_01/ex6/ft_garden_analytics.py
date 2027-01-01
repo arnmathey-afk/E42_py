@@ -18,11 +18,11 @@ class Plant:
     def __init__(self, name: str, height: float, days: int) -> None:
         self.name = name
         if float(height) < 0:
-            self._height = 0
+            self._height = 0.0
         else:
             self._height = float(height)
         if int(days) < 0:
-           self._age = 0
+            self._age = 0
         else:
             self._age = int(days)
         self.grow_c = 0
@@ -71,7 +71,7 @@ class Plant:
 
     def stats(self) -> None:
         print(f"[Statistics for {self.name}]")
-        print("Stats:",end=" ")
+        print("Stats:", end=" ")
         print(f"{self.grow_c} grow, {self.age_c} age, {self.show_c} show")
 
 

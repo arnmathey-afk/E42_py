@@ -4,11 +4,11 @@ class Plant:
     def __init__(self, name: str, height: float, days: int) -> None:
         self.name = name
         if float(height) < 0:
-            self._height = 0
+            self._height = 0.0
         else:
             self._height = float(height)
         if int(days) < 0:
-           self._age = 0
+            self._age = 0
         else:
             self._age = int(days)
         print(f"=== {self.__class__.__name__}")
