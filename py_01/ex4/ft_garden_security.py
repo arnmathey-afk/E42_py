@@ -24,7 +24,7 @@ class Plant:
 
     def set_age(self, days: int) -> bool:
         if int(days) < 0:
-            print(f"{self.name} : Error, age can't be negative")
+            print(f"{self.name}: Error, age can't be negative")
             print("Age update rejected")
             return False
         else:

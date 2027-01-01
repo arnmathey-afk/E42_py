@@ -3,14 +3,10 @@ class Plant:
 
     def __init__(self, name: str, height: float, days: int) -> None:
         self.name = name
-        if float(height) < 0:
-            self._height = 0.0
-        else:
-            self._height = float(height)
-        if int(days) < 0:
-            self._age = 0
-        else:
-            self._age = int(days)
+        self._height = 0.0
+        self.set_height(height)
+        self._age = 0
+        self.set_age(days)
         print(f"=== {self.__class__.__name__}")
         self.show()
 
@@ -104,10 +100,10 @@ class Vegetable(Plant):
 
     def age(self, days: int) -> None:
         super().age(days)
+        self.kcal += int(days)
 
     def grow(self, growth: float) -> None:
         super().grow(growth)
-        self.kcal += int(growth)
         print(f"[make {self.name} grow and age for {growth} days]")
 
 

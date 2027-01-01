@@ -16,14 +16,10 @@ class Plant:
 
     def __init__(self, name: str, height: float, days: int) -> None:
         self.name = name
-        if float(height) < 0:
-            self._height = 0.0
-        else:
-            self._height = float(height)
-        if int(days) < 0:
-            self._age = 0
-        else:
-            self._age = int(days)
+        self._height = 0.0
+        self.set_height(height)
+        self._age = 0
+        self.set_age(days)
         self.grow_c = 0
         self.age_c = 0
         self.show_c = 0
