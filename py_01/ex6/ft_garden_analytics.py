@@ -96,8 +96,6 @@ class Flower(Plant):
 
 
 class Tree(Plant):
-    shadow = 0
-
     def __init__(self, name: str, height: float,
                  days: int, trunk_diameter: int) -> None:
         self.trunk_diameter = trunk_diameter
@@ -112,17 +110,13 @@ class Tree(Plant):
         super().stats()
         print(f"{Tree.shadow} shade")
 
-    def produce_shade(self, shade: int) -> None:
-        Tree.shadow += 1
-        self.shade = int(shade)
+    def produce_shade(self) -> None:
+        self.shade = 1
         print(f"[asking the {self.name} to produce shade]")
-        if self.shade == 1:
-            print(f"Tree {self.name} has a shade of :", end=" ")
-            print(f"{self._height:.1f}cm long", end=" ")
-            print(f"{self.trunk_diameter:.1f}cm wide.")
-        else:
-            print(f"Tree {self.name} produces not a shade!")
-
+        print(f"Tree {self.name} has a shade of :", end=" ")
+        print(f"{self._height:.1f}cm long", end=" ")
+        print(f"{self.trunk_diameter:.1f}cm wide.")
+       
 
 class Seed(Flower, Plant):
     def __init__(self, name: str, height: float, days: int,
@@ -181,7 +175,7 @@ def ft_plant_types() -> None:
     print(f"=== Tree")
     tree = Tree("oaks", 200, 365, 5)
     tree.stats()
-    tree.produce_shade(1)
+    tree.produce_shade()
     tree.stats()
     print()
     print(f"=== Seed")
