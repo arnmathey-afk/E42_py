@@ -79,7 +79,7 @@ class Tree(Plant):
         print(f"Trunk diameter : {self.trunk_diameter:.1f}cm")
 
     def produce_shade(self) -> None:
-        self.shade = 1
+        self.shade += 1
         print(f"[asking the {self.name} to produce shade]")
         print(f"Tree {self.name} has a shade of :", end=" ")
         print(f"{self._height:.1f}cm long", end=" ")
