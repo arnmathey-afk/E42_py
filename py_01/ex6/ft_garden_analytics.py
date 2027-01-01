@@ -12,7 +12,6 @@ class Plant:
 
     @classmethod
     def anonymous(cls, name: str) -> "Plant":
-        cls.__name__ = "Anonymous"
         return cls(name, 0, 0)
 
     def __init__(self, name: str, height: float, days: int) -> None:
@@ -172,22 +171,26 @@ def ft_plant_types() -> None:
     Plant.check_year_old(30)
     Plant.check_year_old(400)
     print()
+    print(f"=== Flower")
     rose = Flower("Rose", 15, 10, "red")
     rose.stats()
     rose.bloom(8)
     rose.show()
     rose.stats()
     print()
+    print(f"=== Tree")
     tree = Tree("oaks", 200, 365, 5)
     tree.stats()
     tree.produce_shade(1)
     tree.stats()
     print()
+    print(f"=== Seed")
     sunflower = Seed("Sunflower", 80, 45, "yellow", 0)
     sunflower.bloom(30)
     sunflower.show()
     sunflower.stats()
     print()
+    print(f"=== Anonymous")
     myster = Plant.anonymous("Unknown plant")
     myster.stats()
 

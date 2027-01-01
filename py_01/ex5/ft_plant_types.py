@@ -80,15 +80,12 @@ class Tree(Plant):
         super().show()
         print(f"Trunk diameter : {self.trunk_diameter:.1f}cm")
 
-    def produce_shade(self, shade: int) -> None:
-        self.shade = shade
-        print(f"[asking the {self.name} to produce shade]")
-        if self.shade == 1:
-            print(f"Tree {self.name} has a shade of :", end=" ")
-            print(f"{self._height:.1f}cm long", end=" ")
-            print(f"{self.trunk_diameter:.1f}cm wide.")
-        else:
-            print(f"Tree {self.name} produces not a shade!")
+    def produce_shade(self) -> None:
+        self.shade = 1
+        print(f"[asking the {self.name} to produce shade]")       
+        print(f"Tree {self.name} has a shade of :", end=" ")
+        print(f"{self._height:.1f}cm long", end=" ")
+        print(f"{self.trunk_diameter:.1f}cm wide.")
 
 
 class Vegetable(Plant):
