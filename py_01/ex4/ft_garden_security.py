@@ -15,32 +15,32 @@ class Plant:
         return (res)
 
     def grow(self, s_growth: float) -> None:
-        growth = float(s_growth)
+        growth = s_growth
         self._height += growth
         Plant.growth_total += growth
 
     def age(self, days: int) -> None:
-        self._age += int(days)
+        self._age += days
 
     def set_age(self, days: int) -> bool:
-        if int(days) < 0:
+        if days < 0:
             print(f"{self.name}: Error, age can't be negative")
             print("Age update rejected")
             return False
         else:
-            self._age = int(days)
+            self._age = days
             return True
 
     def get_age(self) -> int:
         return self._age
 
     def set_height(self, height: float) -> bool:
-        if float(height) < 0:
+        if height < 0:
             print(f"{self.name}: Error, height can't be negative")
             print("Height update rejected\n")
             return False
         else:
-            self._height = float(height)
+            self._height = height
             return True
 
     def get_height(self) -> float:

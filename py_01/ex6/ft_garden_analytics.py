@@ -3,7 +3,7 @@ class Plant:
 
     @staticmethod
     def check_year_old(days: int) -> bool:
-        if int(days) > 365:
+        if days > 365:
             print(f"Is {days} more than a year= -> True")
             return True
         else:
@@ -30,36 +30,36 @@ class Plant:
         print(f"{self.name}: {self._height:.1f}cm, {self._age} days old")
 
     def grow(self, s_growth: float) -> None:
-        growth = float(s_growth)
+        growth: float = s_growth
         self.grow_c += 1
-        self._height += float(growth)
-        self.growth_total += float(growth)
+        self._height += growth
+        self.growth_total += growth
 
     def age(self, s_days: int) -> None:
-        days = int(s_days)
+        days: int = s_days
         self.age_c += 1
         self._age += days
         print(f"Age updated: {days} days")
 
     def set_age(self, days: int) -> bool:
-        if int(days) < 0:
+        if days < 0:
             print(f"{self.name} : Error, age can't be negative")
             print("Age update rejected")
             return False
         else:
-            self._age = int(days)
+            self._age = days
             return True
 
     def get_age(self) -> int:
         return self._age
 
     def set_height(self, height: float) -> bool:
-        if float(height) < 0:
+        if height < 0:
             print(f"{self.name}: Error, height can't be negative")
             print("Height update rejected\n")
             return False
         else:
-            self._height = float(height)
+            self._height = height
             return True
 
     def get_height(self) -> float:
@@ -105,7 +105,7 @@ class Tree(Plant):
 
     def stats(self) -> None:
         super().stats()
-        print(f"{self.shade} shade")
+        print(f" {self.shade} shade")
 
     def produce_shade(self) -> None:
         self.shade += 1
@@ -118,12 +118,13 @@ class Tree(Plant):
 class Seed(Flower, Plant):
     def __init__(self, name: str, height: float, days: int,
                  color: str, seeds: int) -> None:
-        self.seeds = int(seeds)
+        self.seeds = seeds
         super().__init__(name, height, days, color)
 
     def bloom(self, height: float) -> None:
         super().grow(height)
-        super().age(int(height * 2.1))
+        day : int = round(height * 2.1)
+        super().age(day)
         self.blooming += 1
         print(f"[asking the {self.name} to grow and bloom and age]")
         self.seeds += 42 * self.blooming
@@ -148,11 +149,11 @@ class Vegetable(Plant):
 
     def age(self, days: int) -> None:
         super().age(days)
-        self.kcal += int(days)
+        self.kcal += days
 
     def grow(self, growth: float) -> None:
         super().grow(growth)
-        days = int(float(growth) * 2.1)
+        days = round(growth * 2.1)
         self.kcal += days
         print(f"[make {self.name} grow and age for {days} days]")
 
