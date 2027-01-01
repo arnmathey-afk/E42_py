@@ -107,7 +107,7 @@ class Vegetable(Plant):
 
     def grow(self, growth: float) -> None:
         super().grow(growth)
-        self.kcal += growth
+        self.kcal += int(growth)
         print(f"[make {self.name} grow and age for {growth} days]")
 
 
