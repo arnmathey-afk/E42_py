@@ -8,7 +8,7 @@ class Plant:
         print(f"Plant created : {Plant.show(self)}")
 
     def show(self) -> str:
-        return (f"{self.name}: {self._height:.1f}cm, {self._age} days old")
+        return (f"{self.name}: {self.get_height():.1f}cm, {self.get_age()} days old")
 
     def grow(self, s_growth: float) -> None:
         growth = float(s_growth)
@@ -20,29 +20,31 @@ class Plant:
 
     def set_age(self, days: int) -> None:
         if int(days) < 0:
+            self._age = 0
             print(f"{self.name} : Error, age can't be negative")
             print("Age update rejected")
         else:
-            self._age = days
+            self._age = int(days)
             print(f"Age updated: {days} days")
 
-    def get_age(self):
+    def get_age(self) -> int:
         return self._age
 
     def set_height(self, height: float) -> None:
         if float(height) < 0:
+            self._height = 0
             print(f"{self.name} : Error, height can't be negative")
             print("Height update rejected\n")
         else:
-            self._height = height
+            self._height = float(height)
             print(f"Height updated: {height}cm")
 
-    def get_height(self):
+    def get_height(self) -> float:
         return self._height
 
 def ft_garden_security() -> None:
     print("=== Garden security System ===")
-    rose = Plant("Rose", 15, 10)
+    rose = Plant("Rose", -2, 10)
     print("")
     
     rose.set_height(input("whats the new height: "))

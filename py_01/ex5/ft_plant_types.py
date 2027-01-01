@@ -21,28 +21,28 @@ class Plant:
     def age(self, days: int) -> None:
         self._age += int(days)
 
-    def set_age(self, s_days: int) -> None:
-        days = int(s_days)
+    def set_age(self, days: int) -> None:
         if int(days) < 0:
+            self._age = 0
             print(f"{self.name} : Error, age can't be negative")
             print("Age update rejected")
         else:
-            self._age = days
+            self._age = int(days)
             print(f"Age updated: {days} days")
-
-    def get_age(self):
+   
+    def get_age(self) -> int:
         return self._age
-    
-    def set_height(self, s_height: float) -> None:
-        height = float(s_height)
-        if height < 0:
+
+    def set_height(self, height: float) -> None:
+        if float(height) < 0:
+            self._height = 0
             print(f"{self.name} : Error, height can't be negative")
             print("Height update rejected\n")
         else:
-            self._height = height
+            self._height = float(height)
             print(f"Height updated: {height}cm")
 
-    def get_height(self):
+    def get_height(self) -> float:
         return self._height
 
 class Flower(Plant):
