@@ -19,8 +19,8 @@ class Plant:
 
     def grow(self, s_growth: float) -> None:
         growth = float(s_growth)
-        self.age(int(growth / 2.1))
-        self._height += growth
+        self.age(int(growth))
+        self._height += growth * 2.1
         Plant.growth_total += growth
 
     def age(self, days: int) -> None:
@@ -107,9 +107,8 @@ class Vegetable(Plant):
 
     def grow(self, growth: float) -> None:
         super().grow(growth)
-        days = int(float(growth) / 2.1)
-        self.kcal += days
-        print(f"[make {self.name} grow and age for {days} days]")
+        self.kcal += growth
+        print(f"[make {self.name} grow and age for {growth} days]")
 
 
 def ft_plant_types() -> None:
@@ -122,8 +121,6 @@ def ft_plant_types() -> None:
     print("")
     vegie = Vegetable("Tomato", 5, 10, "April")
     vegie.grow(20)
-    vegie.show()
-    vegie.age(10)
     vegie.show()
 
 
