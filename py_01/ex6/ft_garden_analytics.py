@@ -27,7 +27,6 @@ class Plant:
         self.grow_c = 0
         self.age_c = 0
         self.show_c = 0
-        print(f"=== {self.__class__.__name__}")
         self.show()
 
     def show(self) -> None:
@@ -110,7 +109,7 @@ class Tree(Plant):
 
     def stats(self) -> None:
         super().stats()
-        print(f"{Tree.shadow} shade")
+        print(f"{self.shade} shade")
 
     def produce_shade(self) -> None:
         self.shade = 1
@@ -118,7 +117,7 @@ class Tree(Plant):
         print(f"Tree {self.name} has a shade of :", end=" ")
         print(f"{self._height:.1f}cm long", end=" ")
         print(f"{self.trunk_diameter:.1f}cm wide.")
-       
+
 
 class Seed(Flower, Plant):
     def __init__(self, name: str, height: float, days: int,
@@ -167,26 +166,26 @@ def ft_plant_types() -> None:
     Plant.check_year_old(30)
     Plant.check_year_old(400)
     print()
-    print(f"=== Flower")
+    print("=== Flower")
     rose = Flower("Rose", 15, 10, "red")
     rose.stats()
     rose.bloom(8)
     rose.show()
     rose.stats()
     print()
-    print(f"=== Tree")
+    print("=== Tree")
     tree = Tree("oaks", 200, 365, 5)
     tree.stats()
     tree.produce_shade()
     tree.stats()
     print()
-    print(f"=== Seed")
+    print("=== Seed")
     sunflower = Seed("Sunflower", 80, 45, "yellow", 0)
     sunflower.bloom(30)
     sunflower.show()
     sunflower.stats()
     print()
-    print(f"=== Anonymous")
+    print("=== Anonymous")
     myster = Plant.anonymous("Unknown plant")
     myster.stats()
 
