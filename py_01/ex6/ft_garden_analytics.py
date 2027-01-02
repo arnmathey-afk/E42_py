@@ -24,18 +24,19 @@ class Plant:
         self.show()
 
     def show(self) -> None:
-        self._stats.show_c += 1
+        self._stats._show_c += 1
         print(f"{self.name}: {self._height:.1f}cm, {self._age} days old")
 
     def grow(self, s_growth: float) -> None:
         growth: float = s_growth
-        self._stats.grow_c += 1
+        self.age(round(growth))
+        self._stats._grow_c += 1
         self._height += growth
         self.growth_total += growth
 
     def age(self, s_days: int) -> None:
         days: int = s_days
-        self._stats.age_c += 1
+        self._stats._age_c += 1
         self._age += days
         print(f"Age updated: {days} days")
 
@@ -64,19 +65,19 @@ class Plant:
         return self._height
 
     def data(self) -> None:
-        self._stats._data()
+        self._stats.data()
 
     class Stats:
         def __init__(self, name: str):
             self.name_stat = name
-            self.grow_c = 0
-            self.age_c = 0
-            self.show_c = 0
+            self._grow_c = 0
+            self._age_c = 0
+            self._show_c = 0
 
-        def _data(self) -> None:
+        def data(self) -> None:
             print(f"[Statistics for {self.name_stat}]")
             print("Stats:", end=" ")
-            print(f"{self.grow_c} grow, {self.age_c} age, {self.show_c} show")
+            print(f"{self._grow_c} grow, {self._age_c} age, {self._show_c} show")
 
 
 class Flower(Plant):
@@ -113,7 +114,7 @@ class Tree(Plant):
 
     def data(self) -> None:
         super().data()
-        print(f" Shade {self.shade}")
+        print(f" shade {self.shade}")
 
     def produce_shade(self) -> None:
         self.shade += 1
@@ -166,8 +167,8 @@ class Vegetable(Plant):
         print(f"[make {self.name} grow and age for {days} days]")
 
 
-def stats_outter_class(Class_of_plant) -> None:
-    Class_of_plant.data()
+def stats_outter_class(class_of_plant: type[Plant]) -> None:
+    class_of_plant.data()
 
 
 def ft_plant_types() -> None:
