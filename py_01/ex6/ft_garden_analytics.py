@@ -63,7 +63,6 @@ class Plant:
     def get_height(self) -> float:
         return self._height
 
-
     class Stats:
         def __init__(self, name: str):
             self.name_stat = name
@@ -109,8 +108,8 @@ class Tree(Plant):
         super().show()
         print(f" Trunk diameter : {self.trunk_diameter:.1f}cm")
 
-    def stats(self) -> None:
-        super().stats()
+    def data(self) -> None:
+        super().stats.data()
         print(f" {self.shade} shade")
 
     def produce_shade(self) -> None:
@@ -129,7 +128,7 @@ class Seed(Flower, Plant):
 
     def bloom(self, height: float) -> None:
         super().grow(height)
-        day : int = round(height * 2.1)
+        day: int = round(height * 2.1)
         super().age(day)
         self.blooming += 1
         print(f"[asking the {self.name} to grow and bloom and age]")
