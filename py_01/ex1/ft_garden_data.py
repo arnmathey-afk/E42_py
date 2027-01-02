@@ -9,7 +9,7 @@ class Plant:
 
 
 def ft_garden_data() -> None:
-    print("=== Garden Plant Registery ===")
+    print("=== Garden Plant Registry ===")
     rose = Plant("Rose", 25, 30)
     rose.show()
     sunflower = Plant("Sunflower", 80, 45)

@@ -117,7 +117,7 @@ class Tree(Plant):
     def produce_shade(self) -> None:
         self.shade += 1
         print(f"[asking the {self.name} to produce shade]")
-        print(f"Tree {self.name} now produce a shade of", end=" ")
+        print(f"Tree {self.name} now produces a shade of", end=" ")
         print(f"{self._height:.1f}cm long and", end=" ")
         print(f"{self.trunk_diameter:.1f}cm wide.")
 
@@ -130,7 +130,7 @@ class Seed(Flower, Plant):
 
     def bloom(self, height: float) -> None:
         super().grow(height)
-        day: int = round(height)
+        day: int = round(height * 2 / 3)
         super().age(day)
         self.blooming += 1
         print(f"[asking the {self.name} to grow and bloom and age]")
