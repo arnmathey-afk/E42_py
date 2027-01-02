@@ -165,9 +165,11 @@ class Vegetable(Plant):
         self.kcal += days
         print(f"[make {self.name} grow and age for {days} days]")
 
+
 def stats_outter_class(Class_of_plant) -> None:
     Class_of_plant.data()
-    
+
+
 def ft_plant_types() -> None:
     print("=== Garden statistics ===")
     Plant.check_year_old(30)
