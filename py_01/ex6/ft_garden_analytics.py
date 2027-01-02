@@ -165,7 +165,9 @@ class Vegetable(Plant):
         self.kcal += days
         print(f"[make {self.name} grow and age for {days} days]")
 
-
+def stats_outter_class(Class_of_plant) -> None:
+    Class_of_plant.data()
+    
 def ft_plant_types() -> None:
     print("=== Garden statistics ===")
     Plant.check_year_old(30)
@@ -173,22 +175,22 @@ def ft_plant_types() -> None:
     print()
     print("=== Flower")
     rose = Flower("Rose", 15, 10, "red")
-    rose.data()
+    stats_outter_class(rose)
     rose.bloom(8)
     rose.show()
     rose.data()
     print()
     print("=== Tree")
     tree = Tree("oaks", 200, 365, 5)
-    tree.data()
+    stats_outter_class(tree)
     tree.produce_shade()
-    tree.data()
+    stats_outter_class(tree)
     print()
     print("=== Seed")
     sunflower = Seed("Sunflower", 80, 45, "yellow", 0)
     sunflower.bloom(30)
     sunflower.show()
-    sunflower.data()
+    stats_outter_class(sunflower)
     print()
     print("=== Anonymous")
     myster = Plant.anonymous("Unknown plant")
