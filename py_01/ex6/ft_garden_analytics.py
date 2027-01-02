@@ -15,7 +15,7 @@ class Plant:
         return cls(name, 0, 0)
 
     def __init__(self, name: str, height: float, days: int) -> None:
-        self._stats = self.Stats(name)
+        self._stats = self.Stats()
         self.name = name
         self._height = 0.0
         self.set_height(height)
@@ -65,19 +65,19 @@ class Plant:
         return self._height
 
     def data(self) -> None:
-        self._stats.data()
+        print(f"[Statistics for {self.name}]")
+        self._stats._data()
 
     class Stats:
-        def __init__(self, name: str):
-            self.name_stat = name
+        def __init__(self) -> None:
             self._grow_c = 0
             self._age_c = 0
             self._show_c = 0
 
-        def data(self) -> None:
-            print(f"[Statistics for {self.name_stat}]")
+        def _data(self) -> None:
             print("Stats:", end=" ")
-            print(f"{self._grow_c} grow, {self._age_c} age, {self._show_c} show")
+            print(f"{self._grow_c} grow, {self._age_c} age,", end=" ")
+            print(f"{self._show_c} show")
 
 
 class Flower(Plant):
@@ -167,7 +167,7 @@ class Vegetable(Plant):
         print(f"[make {self.name} grow and age for {days} days]")
 
 
-def stats_outter_class(class_of_plant: type[Plant]) -> None:
+def stats_outter_class(class_of_plant: Plant) -> None:
     class_of_plant.data()
 
 
