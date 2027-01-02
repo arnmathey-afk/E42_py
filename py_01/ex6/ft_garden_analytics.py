@@ -29,7 +29,6 @@ class Plant:
 
     def grow(self, s_growth: float) -> None:
         growth: float = s_growth
-        self.age(round(growth))
         self._stats._grow_c += 1
         self._height += growth
         self.growth_total += growth
@@ -114,7 +113,7 @@ class Tree(Plant):
 
     def data(self) -> None:
         super().data()
-        print(f" shade {self.shade}")
+        print(f" {self.shade} shade")
 
     def produce_shade(self) -> None:
         self.shade += 1

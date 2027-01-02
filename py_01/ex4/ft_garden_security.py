@@ -37,7 +37,7 @@ class Plant:
     def set_height(self, height: float) -> bool:
         if height < 0:
             print(f"{self.name}: Error, height can't be negative")
-            print("Height update rejected\n")
+            print("Height update rejected")
             return False
         else:
             self._height = height
@@ -59,7 +59,7 @@ def ft_garden_security() -> None:
     rose.set_height(-1)
     rose.set_age(-1)
     print("")
-    print(f"Current state : {rose.show()}")
+    print(f"Current state: {rose.show()}")
 
 
 if __name__ == "__main__":
