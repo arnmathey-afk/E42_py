@@ -15,7 +15,7 @@ class Plant:
         return cls(name, 0, 0)
 
     def __init__(self, name: str, height: float, days: int) -> None:
-        self.stats = self.Stats(name)
+        self._stats = self.Stats(name)
         self.name = name
         self._height = 0.0
         self.set_height(height)
@@ -24,18 +24,18 @@ class Plant:
         self.show()
 
     def show(self) -> None:
-        self.stats.show_c += 1
+        self._stats.show_c += 1
         print(f"{self.name}: {self._height:.1f}cm, {self._age} days old")
 
     def grow(self, s_growth: float) -> None:
         growth: float = s_growth
-        self.stats.grow_c += 1
+        self._stats.grow_c += 1
         self._height += growth
         self.growth_total += growth
 
     def age(self, s_days: int) -> None:
         days: int = s_days
-        self.stats.age_c += 1
+        self._stats.age_c += 1
         self._age += days
         print(f"Age updated: {days} days")
 
@@ -63,6 +63,9 @@ class Plant:
     def get_height(self) -> float:
         return self._height
 
+    def data(self) -> None:
+        self._stats._data()
+
     class Stats:
         def __init__(self, name: str):
             self.name_stat = name
@@ -70,7 +73,7 @@ class Plant:
             self.age_c = 0
             self.show_c = 0
 
-        def data(self) -> None:
+        def _data(self) -> None:
             print(f"[Statistics for {self.name_stat}]")
             print("Stats:", end=" ")
             print(f"{self.grow_c} grow, {self.age_c} age, {self.show_c} show")
@@ -109,8 +112,8 @@ class Tree(Plant):
         print(f" Trunk diameter : {self.trunk_diameter:.1f}cm")
 
     def data(self) -> None:
-        super().stats.data()
-        print(f" {self.shade} shade")
+        super().data()
+        print(f" Shade {self.shade}")
 
     def produce_shade(self) -> None:
         self.shade += 1
@@ -170,26 +173,26 @@ def ft_plant_types() -> None:
     print()
     print("=== Flower")
     rose = Flower("Rose", 15, 10, "red")
-    rose.stats.data()
+    rose.data()
     rose.bloom(8)
     rose.show()
-    rose.stats.data()
+    rose.data()
     print()
     print("=== Tree")
     tree = Tree("oaks", 200, 365, 5)
-    tree.stats.data()
+    tree.data()
     tree.produce_shade()
-    tree.stats.data()
+    tree.data()
     print()
     print("=== Seed")
     sunflower = Seed("Sunflower", 80, 45, "yellow", 0)
     sunflower.bloom(30)
     sunflower.show()
-    sunflower.stats.data()
+    sunflower.data()
     print()
     print("=== Anonymous")
     myster = Plant.anonymous("Unknown plant")
-    myster.stats.data()
+    myster.data()
 
 
 if __name__ == "__main__":
