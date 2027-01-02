@@ -37,7 +37,6 @@ class Plant:
         days: int = s_days
         self._stats._age_c += 1
         self._age += days
-        print(f"Age updated: {days} days")
 
     def set_age(self, days: int) -> bool:
         if days < 0:
@@ -118,8 +117,8 @@ class Tree(Plant):
     def produce_shade(self) -> None:
         self.shade += 1
         print(f"[asking the {self.name} to produce shade]")
-        print(f"Tree {self.name} has a shade of :", end=" ")
-        print(f"{self._height:.1f}cm long", end=" ")
+        print(f"Tree {self.name} now produce a shade of", end=" ")
+        print(f"{self._height:.1f}cm long and", end=" ")
         print(f"{self.trunk_diameter:.1f}cm wide.")
 
 
@@ -131,7 +130,7 @@ class Seed(Flower, Plant):
 
     def bloom(self, height: float) -> None:
         super().grow(height)
-        day: int = round(height * 2.1)
+        day: int = round(height)
         super().age(day)
         self.blooming += 1
         print(f"[asking the {self.name} to grow and bloom and age]")
@@ -163,7 +162,7 @@ class Vegetable(Plant):
         super().grow(growth)
         days = round(growth * 2.1)
         self.kcal += days
-        print(f"[make {self.name} grow and age for {days} days]")
+        print(f"[make {self.name} grow for {days} days]")
 
 
 def stats_outter_class(class_of_plant: Plant) -> None:
